@@ -75,6 +75,13 @@ async function main() {
   const auth = JSON.parse(await decrypt(enc));
   if (!auth.token) { console.log('ERROR: No token in auth data'); return; }
 
+  // 本地先判断 token 是否过期，避免把鉴权失败误报成“签到未开启”
+  const expiredAt = auth.expiredAt ? new Date(auth.expiredAt) : null;
+  if (expiredAt && expiredAt.getTime() <= Date.now()) {
+    console.log(`ERROR: Login state expired at ${expiredAt.toLocaleString()}. Please re-login to TRAE SOLO CN.`);
+    return;
+  }
+
   const headers = {
     'Authorization': `Cloud-IDE-JWT ${auth.token}`,
     'Content-Type': 'application/json',
@@ -95,6 +102,15 @@ async function main() {
 
   try {
     const status = await call('status');
+    // code !== 0 属于接口层错误（1001 = 鉴权失败），与“签到功能未开启”是两回事
+    if (status.code !== undefined && status.code !== 0) {
+      if (status.code === 1001) {
+        console.log('ERROR: Login state invalid or expired. Please re-login to TRAE SOLO CN.');
+      } else {
+        console.log(`ERROR: Check-in status request failed (code ${status.code}${status.message ? ': ' + status.message : ''})`);
+      }
+      return;
+    }
     if (status.checked_in) {
       console.log(`Already checked in today. Credits: ${status.credits}`);
       return;
