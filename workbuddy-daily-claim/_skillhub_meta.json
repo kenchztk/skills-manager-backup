@@ -1,0 +1,19 @@
+{
+  "slug": "workbuddy-daily-claim",
+  "name": "workbuddy自动签到领取积分助手",
+  "version": "1.4.2",
+  "installedAt": 1790643930689,
+  "source": "skillhub",
+  "namespace": "user_c8ead9ef",
+  "canonicalName": "@user_c8ead9ef/workbuddy-daily-claim",
+  "iconSource": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/628309/2be1afb4d39148c695b8e26f44f86c2c.jpg",
+  "labels": {
+    "requires_api_key": "false"
+  },
+  "description_zh": "发送“领取”即可自动领取积分。每天自动领取 WorkBuddy 积分（Buddy 加油站每日签到 + 派猫猫旅行先领后派）。幂等安全，不打印 token。触发词：领取、领积分、自动领积分、每日领积分、签到领积分、每天领积分、帮我领积分、WorkBuddy积分、Buddy加油站签到、自动签到助手。",
+  "description_en": "发送“领取”即可自动领取 WorkBuddy 积分（Buddy 加油站每日签到 + 派猫猫旅行先领后派）。纯标准库、幂等安全、不打印 token，适合每日定时自动化。",
+  "installs": 7835,
+  "installedContentHash": "sha256:d1c736e95ad21c0ba45b08ec5758d812d6a94b41576b51c2eea47b61434ebfc4",
+  "iconLocalPath": "/Users/kench/.workbuddy/skills/workbuddy-daily-claim__skillhub/_icon.jpg",
+  "iconDownloadedFrom": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/628309/2be1afb4d39148c695b8e26f44f86c2c.jpg"
+}
