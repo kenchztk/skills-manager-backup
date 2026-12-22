@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "e7c1cf6e-55e6-45c7-b8ae-18722b3e4924",
+  "path": "lobsterai-checkin",
+  "path_key": "lobsterai-checkin",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "local",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}
