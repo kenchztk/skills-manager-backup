@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "43c47ad9-33e6-4e3c-9403-7ccb644964b7",
+  "path": "tdd",
+  "path_key": "tdd",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "skillssh",
+    "ref": "mattpocock/skills/tdd",
+    "subpath": "skills/engineering/tdd",
+    "branch": null
+  }
+}
