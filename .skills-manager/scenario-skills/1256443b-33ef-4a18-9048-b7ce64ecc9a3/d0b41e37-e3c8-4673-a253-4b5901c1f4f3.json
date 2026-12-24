@@ -14,7 +14,7 @@
     "openclaw": true,
     "opencode": true,
     "trae_cn": true,
-    "workbuddy": true,
+    "workbuddy": false,
     "zcode": true
   }
 }
