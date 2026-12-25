@@ -1,34 +1,34 @@
 ---
 name: workbuddy-auto-signin
-description: 管理本机 WorkBuddy 每日签到与成长中心奖励（Buddy 加油站签到、旅行礼物、派 Buddy、连登兑换、盲盒）。当用户要求手动签到、查询今日签到状态或积分、自检签到凭据、查看签到日志、更新或重装/卸载自动签到定时任务时使用。后台 macOS launchd 定时任务已配置，默认不要重复注册。
+description: 管理本机 WorkBuddy 每日签到与成长中心奖励（Buddy 加油站签到、旅行礼物、派 Buddy、连登兑换、盲盒）。当用户要求手动签到、查询今日签到状态或积分、自检签到凭据、查看签到日志、更新脚本，或恢复/配置自动签到定时任务时使用。当前后台 launchd 定时任务已取消，默认只提供手动命令，不自动注册定时任务。
 agent_created: true
 ---
 
 # WorkBuddy 自动签到
 
-## 现状（已安装）
+## 现状
 
 - 上游仓库：`https://github.com/88lin/workbuddy-auto-signin`（MIT，Python 标准库单文件）
 - 脚本目录：`/Users/kench/WorkBuddy/2026-12-24-20-03-58/workbuddy-auto-signin`
-- 定时任务：`~/Library/LaunchAgents/workbuddy-auto-signin.plist`，标签 `workbuddy-auto-signin`
-- 解释器：`/usr/bin/python3`（3.9.6，已验证兼容；勿用未装 CLT 时的占位 `/usr/bin/python3` 之外的未知解释器）
-- 触发：每天 00:05、每 4 小时、登录时各跑一次 `signin.py auto`
-- 日志：stdout `/tmp/workbuddy-auto-signin.out`，stderr `/tmp/workbuddy-auto-signin.err`
+- 解释器：`/usr/bin/python3`（3.9.6，已验证兼容）
+- **后台定时任务已取消**（2026-12-25）：`launchctl bootout` 已执行，`~/Library/LaunchAgents/workbuddy-auto-signin.plist` 已移入废纸篓，备份在 `/Users/kench/WorkBuddy/2026-12-24-20-03-58/.workbuddy/backup/workbuddy-auto-signin.plist`。默认不自动签到，仅在用户要求时手动执行或按「恢复安装」重建。
+- 历史日志：`/tmp/workbuddy-auto-signin.out`、`/tmp/workbuddy-auto-signin.err`
 
-## 定位脚本（唯一真源）
+## 定位脚本
 
-每次执行前从已加载的 plist 读取真实脚本路径与解释器，避免工作区路径变化导致使用过时副本：
+优先从 plist 读取解释器和脚本路径（若用户日后恢复了定时任务）；plist 不存在时直接使用默认脚本路径：
 
 ```bash
 /usr/bin/python3 -c '
 import plistlib, os
 p = os.path.expanduser("~/Library/LaunchAgents/workbuddy-auto-signin.plist")
-d = plistlib.load(open(p, "rb"))
-print(" ".join(d["ProgramArguments"]))
+d = plistlib.load(open(p, "rb")) if os.path.exists(p) else None
+cmd = d["ProgramArguments"] if d else ["/usr/bin/python3", "/Users/kench/WorkBuddy/2026-12-24-20-03-58/workbuddy-auto-signin/signin.py", "auto"]
+print(" ".join(cmd))
 '
 ```
 
-若 plist 不存在或脚本路径不存在，视为安装被破坏：不要静默新建定时任务，先向用户说明并确认是否按「恢复安装」重建。
+若默认脚本路径也不存在，不要静默新建定时任务，先向用户说明并确认是否按「恢复安装」重新克隆。
 
 ## 常用操作
 
@@ -58,5 +58,5 @@ print(" ".join(d["ProgramArguments"]))
 ## 约束
 
 - 不复制或改写 `signin.py`，保持上游单文件脚本原样，便于 `git pull` 更新。
-- 不创建额外的定时或配置文件；已有 launchd 任务即是唯一调度入口。
+- 不自动创建后台定时任务或额外配置；仅在用户明确要求恢复自动签到时按「恢复安装」操作。
 - 不输出、不转存认证凭据或 token，只汇报脱敏后的 `report`。
