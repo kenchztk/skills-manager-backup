@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "929da20e-10bb-42b5-a740-2a1a972cd215",
+  "path": "workbuddy-auto-signin",
+  "path_key": "workbuddy-auto-signin",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "local",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}
