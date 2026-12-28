@@ -38,6 +38,5 @@ cd "<skill目录>"
 
 ## 约束
 
-- `signin.py` 仅随本 skill 目录分发，保持上游单文件原样，不改写；不依赖外部仓库路径运行。
 - 发布/打包时只放 `SKILL.md` 与 `signin.py`，不要打包运行时在 skill 目录生成的 `accounts/`、`.env`、`signin.log`（可能含凭据或日志）。
 - 不输出、不转存认证凭据或 token。

@@ -9,6 +9,7 @@
     "type": "skillssh",
     "ref": "delphine-l/claude_global/token-efficiency",
     "subpath": "skills/claude-meta/token-efficiency",
-    "branch": null
+    "branch": null,
+    "revision": "0c514caac6e67c1e30ea76d7dc4df7231efead2c"
   }
 }
