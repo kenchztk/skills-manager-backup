@@ -8,12 +8,14 @@ agent_created: true
 
 ## 执行命令
 
-固定入口，工作目录为脚本所在目录：
+`signin.py` 与本文件同目录，为本 skill 的自包含入口；`<skill目录>` 指加载时给出的 Base directory for this skill：
 
 ```bash
-cd /Users/kench/WorkBuddy/2026-12-24-20-03-58/workbuddy-auto-signin
+cd "<skill目录>"
 /usr/bin/python3 signin.py <command>
 ```
+
+本机 `<skill目录>` 为 `/Users/kench/.workbuddy/skills/workbuddy-auto-signin`。
 
 所有命令输出一行 JSON，只向用户汇报 `report` 字段，不输出完整响应体或凭据。
 
@@ -31,10 +33,11 @@ cd /Users/kench/WorkBuddy/2026-12-24-20-03-58/workbuddy-auto-signin
 ## 排错
 
 - `NO_SESSION` / `AUTH_REJECTED`：WorkBuddy 桌面端登录态失效，提示用户重新登录桌面端后重跑 `doctor`。
-- 接口失效或服务端改版：执行 `git pull --ff-only`，随后跑 `doctor` 与 `status` 验证。
-- 脚本路径不存在：不再猜测或重建，直接告知用户仓库目录缺失。
+- 接口失效或服务端改版：在上游仓库 `/Users/kench/WorkBuddy/2026-12-24-20-03-58/workbuddy-auto-signin` 执行 `git pull --ff-only`，把更新后的 `signin.py` 原样同步到本 skill 目录，随后跑 `doctor` 与 `status` 验证。
+- 脚本路径不存在：不再猜测或重建，直接告知用户 skill 目录缺少 `signin.py`。
 
 ## 约束
 
-- 不复制或改写 `signin.py`，保持上游单文件脚本原样，便于 `git pull` 更新。
+- `signin.py` 仅随本 skill 目录分发，保持上游单文件原样，不改写；不依赖外部仓库路径运行。
+- 发布/打包时只放 `SKILL.md` 与 `signin.py`，不要打包运行时在 skill 目录生成的 `accounts/`、`.env`、`signin.log`（可能含凭据或日志）。
 - 不输出、不转存认证凭据或 token。
