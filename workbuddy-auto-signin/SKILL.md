@@ -1,10 +1,10 @@
 ---
 name: workbuddy-auto-signin
-description: 一次性执行本机 WorkBuddy 每日签到与成长中心奖励 CLI（Buddy 加油站签到、旅行礼物、派 Buddy、连登兑换、盲盒）。当用户要求手动签到、查询今日签到状态或积分、自检签到凭据时使用。只运行单次命令，不配置后台定时任务。
+description: 执行本机 WorkBuddy 每日签到与成长中心奖励脚本（Buddy 加油站签到、旅行礼物、派 Buddy、连登兑换、盲盒）。当用户要求手动签到、查询今日签到状态或积分、自检签到凭据时使用。
 agent_created: true
 ---
 
-# WorkBuddy 自动签到（一次性 CLI）
+# WorkBuddy 自动签到
 
 ## 执行命令
 
@@ -37,5 +37,4 @@ cd /Users/kench/WorkBuddy/2026-12-24-20-03-58/workbuddy-auto-signin
 ## 约束
 
 - 不复制或改写 `signin.py`，保持上游单文件脚本原样，便于 `git pull` 更新。
-- 只做单次 CLI 调用，不创建或修改任何后台定时任务、plist 或额外配置。
 - 不输出、不转存认证凭据或 token。
