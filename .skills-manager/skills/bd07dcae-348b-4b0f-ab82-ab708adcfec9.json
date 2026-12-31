@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "skill_id": "bd07dcae-348b-4b0f-ab82-ab708adcfec9",
+  "path": "awesome-design-md",
+  "path_key": "awesome-design-md",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "skillssh",
+    "ref": "wearescientist/awesome-design-md/awesome-design-md",
+    "subpath": null,
+    "branch": null,
+    "revision": "6d732af371a8960feb6170e80425b2ce6a534b2c"
+  }
+}
