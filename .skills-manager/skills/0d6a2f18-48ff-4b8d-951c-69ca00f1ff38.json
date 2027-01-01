@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "0d6a2f18-48ff-4b8d-951c-69ca00f1ff38",
+  "path": "design-ui",
+  "path_key": "design-ui",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "local",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}
