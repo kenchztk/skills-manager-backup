@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "skill_id": "cb831ef3-51e4-4b88-a1fb-897b9e5ef8c5",
+  "path": "yichen-content-archive",
+  "path_key": "yichen-content-archive",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "skillssh",
+    "ref": "mcncarl/yichen-skills/yichen-content-archive",
+    "subpath": "yichen-content-archive",
+    "branch": null,
+    "revision": "891051c649013e3ea8adfdd2c4b13500f9c08e2d"
+  }
+}
