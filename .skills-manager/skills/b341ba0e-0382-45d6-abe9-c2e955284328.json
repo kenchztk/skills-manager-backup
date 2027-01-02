@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "skill_id": "b341ba0e-0382-45d6-abe9-c2e955284328",
+  "path": "unslop-dashboard",
+  "path_key": "unslop-dashboard",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "skillssh",
+    "ref": "yasirnoori/unslop-dashboard/unslop-dashboard",
+    "subpath": "unslop-dashboard",
+    "branch": null,
+    "revision": "dfdefd48ee9116746b7d3be188c71133bb2d510d"
+  }
+}
